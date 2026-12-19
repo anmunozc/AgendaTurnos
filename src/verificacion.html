@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página de verificación operativa de AgendaTurnos.">
+    <title>Verificación del sistema | AgendaTurnos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">+</span>
+                <span>AgendaTurnos</span>
+            </a>
+
+            <nav aria-label="Navegación principal">
+                <a href="index.html">Volver al inicio</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="reservation-section">
+        <div class="container">
+            <div class="section-heading">
+                <span class="eyebrow">VERIFICACIÓN OPERATIVA</span>
+                <h2>Estado del servicio AgendaTurnos</h2>
+                <p>Esta página permite comprobar que el servidor web está entregando contenido correctamente.</p>
+            </div>
+
+            <div class="reservation-card">
+                <div class="reservation-result">
+                    <h3>Servicio web disponible</h3>
+                    <p>
+                        La página de verificación se ha cargado correctamente.
+                        El servidor Nginx está entregando este recurso.
+                    </p>
+                </div>
+
+                <div class="form-group" style="margin-top: 25px;">
+                    <label>Aplicación</label>
+                    <input type="text" value="AgendaTurnos" readonly>
+                </div>
+
+                <div class="form-group" style="margin-top: 18px;">
+                    <label>Componente web</label>
+                    <input type="text" value="Nginx" readonly>
+                </div>
+
+                <div class="form-group" style="margin-top: 18px;">
+                    <label>Recurso solicitado</label>
+                    <input type="text" value="/verificacion.html" readonly>
+                </div>
+
+                <div style="margin-top: 28px; text-align: center;">
+                    <a href="index.html" class="button button-primary">
+                        Volver a AgendaTurnos
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>© 2026 AgendaTurnos - Proyecto académico DevOps.</p>
+            <span>Verificación del servicio web</span>
+        </div>
+    </footer>
+</body>
+</html>

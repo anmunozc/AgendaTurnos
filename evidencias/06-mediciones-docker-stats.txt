@@ -1,0 +1,50 @@
+﻿AGENDA TURNOS - REGISTRO DE METRICAS DOCKER
+Contenedor: agendaturnos
+Comando: docker stats --no-stream agendaturnos
+Fecha: 19-12-2026
+
+NOTA:
+Se registran tres mediciones obtenidas previamente.
+No se asignan horas especificas porque no fueron registradas.
+
+==================================================
+MEDICION 1
+==================================================
+CPU:                  0.00%
+Memoria utilizada:    9.816 MiB
+Limite de memoria:    7.476 GiB
+Porcentaje memoria:   0.13%
+NET I/O:              7.87 kB / 27.9 kB
+BLOCK I/O:            1.56 MB / 12.3 kB
+PIDS:                 9
+
+==================================================
+MEDICION 2
+==================================================
+CPU:                  0.00%
+Memoria utilizada:    9.473 MiB
+Limite de memoria:    7.476 GiB
+Porcentaje memoria:   0.12%
+NET I/O:              7.87 kB / 27.9 kB
+BLOCK I/O:            1.56 MB / 12.3 kB
+PIDS:                 9
+
+==================================================
+MEDICION 3
+==================================================
+CPU:                  0.00%
+Memoria utilizada:    9.613 MiB
+Limite de memoria:    7.476 GiB
+Porcentaje memoria:   0.13%
+NET I/O:              7.87 kB / 27.9 kB
+BLOCK I/O:            1.56 MB / 12.3 kB
+PIDS:                 9
+
+==================================================
+OBSERVACION GENERAL
+==================================================
+El consumo de CPU fue de 0.00% en las tres lecturas.
+La memoria utilizada se mantuvo entre 9.473 MiB y 9.816 MiB.
+El numero de procesos se mantuvo constante en 9.
+Las lecturas corresponden a observaciones puntuales y no
+representan una prueba de carga o concurrencia.

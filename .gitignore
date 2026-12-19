@@ -1,0 +1,29 @@
+
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Archivos temporales
+*.log
+*.tmp
+*.bak
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores e IDE
+.vscode/
+.idea/
+
+# Archivos de compilación y caché
+__pycache__/
+*.pyc
+
+# Archivos temporales de Docker
+.docker/
+
+# Archivos de respaldo
+*~

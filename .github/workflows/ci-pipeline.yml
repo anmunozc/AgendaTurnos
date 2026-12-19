@@ -1,0 +1,149 @@
+
+name: AgendaTurnos - CI/CD Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agendaturnos-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  # ==========================================
+  # JOB 1: BUILD - CONSTRUCCION DE LA IMAGEN
+  # ==========================================
+
+  build:
+    name: Build - Construcción Docker
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obtener codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Verificar archivos del proyecto
+        run: |
+          test -f Dockerfile
+          test -f docker-compose.yml
+          test -f src/index.html
+          test -f src/styles.css
+          test -f src/verificacion.html
+
+      - name: Construir imagen Docker
+        run: |
+          docker build -t agendaturnos:${{ github.sha }} .
+
+  # ==========================================
+  # JOB 2: TEST - VALIDACION DE LA APLICACION
+  # ==========================================
+
+  test:
+    name: Test - Validación
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Obtener codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Validar estructura HTML
+        run: |
+          grep -q '<html lang="es">' src/index.html
+          grep -q 'reservationForm' src/index.html
+          grep -q '<html lang="es">' src/verificacion.html
+
+      - name: Validar estilos CSS
+        run: |
+          test -s src/styles.css
+          grep -q ':root' src/styles.css
+
+      - name: Validar configuracion Docker Compose
+        run: |
+          docker compose config --quiet
+
+      - name: Construir imagen para pruebas
+        run: |
+          docker build -t agendaturnos:test .
+
+  # ==========================================
+  # JOB 3: DEPLOY - DESPLIEGUE CONTROLADO
+  # ==========================================
+
+  deploy:
+    name: Deploy - Despliegue y verificación
+    runs-on: ubuntu-latest
+
+    needs:
+      - build
+      - test
+
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Obtener codigo del repositorio
+        uses: actions/checkout@v4
+
+      - name: Levantar aplicacion con Docker Compose
+        run: |
+          docker compose up -d --build
+
+      - name: Esperar disponibilidad del servicio
+        run: |
+          for attempt in $(seq 1 15); do
+            if curl --fail --silent http://localhost:8080/verificacion.html; then
+              echo "Servicio disponible."
+              exit 0
+            fi
+
+            echo "Esperando disponibilidad... intento ${attempt}"
+            sleep 2
+          done
+
+          echo "El servicio no estuvo disponible."
+          docker compose logs
+          exit 1
+
+      - name: Verificar pagina principal
+        run: |
+          curl --fail --silent http://localhost:8080/ > /dev/null
+
+      - name: Verificar pagina de comprobacion
+        run: |
+          curl --fail --silent http://localhost:8080/verificacion.html > /dev/null
+
+      - name: Verificar ruta inexistente
+        run: |
+          status_code=$(curl --silent --output /dev/null --write-out "%{http_code}" http://localhost:8080/ruta-inexistente)
+
+          if [ "$status_code" != "404" ]; then
+            echo "Se esperaba HTTP 404 y se obtuvo HTTP ${status_code}"
+            exit 1
+          fi
+
+          echo "La ruta inexistente respondió correctamente con HTTP 404."
+
+      - name: Consultar estado del contenedor
+        run: |
+          docker compose ps
+
+      - name: Consultar registros del servicio
+        if: always()
+        run: |
+          docker compose logs --no-color || true
+
+      - name: Detener servicios
+        if: always()
+        run: |
+          docker compose down

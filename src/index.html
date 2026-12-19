@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AgendaTurnos: sistema demostrativo de reserva de horas médicas.">
+    <title>AgendaTurnos | Reserva de horas médicas</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">+</span>
+                <span>AgendaTurnos</span>
+            </a>
+
+            <nav aria-label="Navegación principal">
+                <a href="#inicio">Inicio</a>
+                <a href="#reserva">Reservar hora</a>
+                <a href="#informacion">Información</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <span class="eyebrow">ATENCIÓN MÉDICA</span>
+                    <h1>Tu salud merece una atención oportuna.</h1>
+                    <p>
+                        Consulta las especialidades disponibles y realiza
+                        una reserva de hora médica de manera sencilla.
+                    </p>
+                    <a href="#reserva" class="button button-primary">
+                        Reservar una hora
+                    </a>
+                </div>
+
+                <div class="hero-card" aria-label="Información del servicio">
+                    <div class="hero-card-icon">+</div>
+                    <h2>Agenda tu atención</h2>
+                    <p>Selecciona la especialidad, el profesional y el horario que prefieras.</p>
+                    <span class="status-label">Sistema demostrativo</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="reservation-section" id="reserva">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="eyebrow">RESERVAS</span>
+                    <h2>Reserva tu hora médica</h2>
+                    <p>Completa los siguientes datos para generar una reserva de demostración.</p>
+                </div>
+
+                <div class="reservation-card">
+                    <form id="reservationForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="patientName">Nombre del paciente</label>
+                                <input
+                                    type="text"
+                                    id="patientName"
+                                    name="patientName"
+                                    placeholder="Ingresa tu nombre"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="patientEmail">Correo electrónico</label>
+                                <input
+                                    type="email"
+                                    id="patientEmail"
+                                    name="patientEmail"
+                                    placeholder="ejemplo@correo.cl"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="specialty">Especialidad médica</label>
+                                <select id="specialty" name="specialty" required>
+                                    <option value="">Selecciona una especialidad</option>
+                                    <option value="Medicina General">Medicina General</option>
+                                    <option value="Cardiología">Cardiología</option>
+                                    <option value="Pediatría">Pediatría</option>
+                                    <option value="Dermatología">Dermatología</option>
+                                    <option value="Traumatología">Traumatología</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="professional">Profesional</label>
+                                <select id="professional" name="professional" required>
+                                    <option value="">Selecciona un profesional</option>
+                                    <option value="Dra. Carolina Muñoz">Dra. Carolina Muñoz</option>
+                                    <option value="Dr. Felipe González">Dr. Felipe González</option>
+                                    <option value="Dra. Valentina Rojas">Dra. Valentina Rojas</option>
+                                    <option value="Dr. Sebastián Torres">Dr. Sebastián Torres</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="appointmentDate">Fecha de atención</label>
+                                <input
+                                    type="date"
+                                    id="appointmentDate"
+                                    name="appointmentDate"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="appointmentTime">Horario disponible</label>
+                                <select id="appointmentTime" name="appointmentTime" required>
+                                    <option value="">Selecciona un horario</option>
+                                    <option value="09:00">09:00</option>
+                                    <option value="10:00">10:00</option>
+                                    <option value="11:00">11:00</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="14:00">14:00</option>
+                                    <option value="15:00">15:00</option>
+                                    <option value="16:00">16:00</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-notice">
+                            <strong>Importante:</strong>
+                            Esta aplicación es una demostración académica.
+                            No registra reservas reales ni almacena información.
+                            Utiliza únicamente datos ficticios.
+                        </div>
+
+                        <button type="submit" class="button button-primary submit-button">
+                            Generar reserva de demostración
+                        </button>
+                    </form>
+
+                    <div id="reservationResult" class="reservation-result" role="status" aria-live="polite" hidden></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="information-section" id="informacion">
+            <div class="container information-content">
+                <div>
+                    <span class="eyebrow">INFORMACIÓN</span>
+                    <h2>Una experiencia sencilla y organizada</h2>
+                    <p>
+                        AgendaTurnos permite representar el proceso de selección
+                        de una hora médica mediante una interfaz web accesible.
+                    </p>
+                </div>
+
+                <div class="information-item">
+                    <span class="information-number">01</span>
+                    <h3>Selecciona</h3>
+                    <p>Escoge la especialidad y el profesional.</p>
+                </div>
+
+                <div class="information-item">
+                    <span class="information-number">02</span>
+                    <h3>Agenda</h3>
+                    <p>Indica la fecha y el horario de atención.</p>
+                </div>
+
+                <div class="information-item">
+                    <span class="information-number">03</span>
+                    <h3>Verifica</h3>
+                    <p>Visualiza el resumen de tu reserva simulada.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <p>© 2026 AgendaTurnos - Proyecto académico DevOps.</p>
+            <a href="verificacion.html">Verificación del sistema</a>
+        </div>
+    </footer>
+
+    <script>
+        const form = document.getElementById("reservationForm");
+        const result = document.getElementById("reservationResult");
+        const dateInput = document.getElementById("appointmentDate");
+
+        const today = new Date();
+        const localDate = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        dateInput.min = localDate;
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            if (!form.reportValidity()) {
+                return;
+            }
+
+            const reservation = {
+                patient: form.patientName.value.trim(),
+                email: form.patientEmail.value.trim(),
+                specialty: form.specialty.value,
+                professional: form.professional.value,
+                date: form.appointmentDate.value,
+                time: form.appointmentTime.value
+            };
+
+            const formattedDate = new Date(
+                reservation.date + "T00:00:00"
+            ).toLocaleDateString("es-CL");
+
+            result.replaceChildren();
+
+            const heading = document.createElement("h3");
+            heading.textContent = "Reserva de demostración generada";
+
+            const details = [
+                "Paciente: " + reservation.patient,
+                "Correo: " + reservation.email,
+                "Especialidad: " + reservation.specialty,
+                "Profesional: " + reservation.professional,
+                "Fecha: " + formattedDate,
+                "Horario: " + reservation.time
+            ];
+
+            const list = document.createElement("ul");
+
+            details.forEach(function (detail) {
+                const item = document.createElement("li");
+                item.textContent = detail;
+                list.appendChild(item);
+            });
+
+            const notice = document.createElement("p");
+            notice.textContent =
+                "Esta reserva es ficticia. No se ha almacenado ni enviado información.";
+
+            result.append(heading, list, notice);
+            result.hidden = false;
+            result.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+    </script>
+</body>
+</html>

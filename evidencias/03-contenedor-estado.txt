@@ -1,0 +1,2 @@
+﻿NAME           IMAGE                              COMMAND                  SERVICE        CREATED          STATUS                    PORTS
+agendaturnos   agendaturnos-devops-agendaturnos   "/docker-entrypoint.ÔÇª"   agendaturnos   19 minutes ago   Up 19 minutes (healthy)   127.0.0.1:8080->80/tcp

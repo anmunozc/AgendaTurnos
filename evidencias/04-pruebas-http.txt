@@ -1,0 +1,32 @@
+﻿AGENDA TURNOS - RESULTADOS DE PRUEBAS HTTP
+Fecha: 19-12-2026
+Servidor: Nginx 1.27.5
+Direccion local: http://localhost:8080
+
+==================================================
+PRUEBA 1: PAGINA PRINCIPAL
+==================================================
+Comando: curl.exe -I http://localhost:8080/
+Resultado: HTTP 200 OK
+Estado: EXITOSA
+
+==================================================
+PRUEBA 2: PAGINA DE VERIFICACION
+==================================================
+Comando: curl.exe -I http://localhost:8080/verificacion.html
+Resultado: HTTP 200 OK
+Estado: EXITOSA
+
+==================================================
+PRUEBA 3: RUTA INEXISTENTE
+==================================================
+Comando: curl.exe -o NUL -s -w "%{http_code}" http://localhost:8080/ruta-inexistente
+Resultado: HTTP 404
+Estado: EXITOSA (respuesta esperada)
+
+==================================================
+CONCLUSION
+==================================================
+El servidor Nginx entrega correctamente los recursos
+existentes y devuelve HTTP 404 cuando se solicita
+una ruta que no existe.
