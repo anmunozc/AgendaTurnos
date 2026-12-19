@@ -1,0 +1,43 @@
+﻿PRUEBA DE RENDIMIENTO - AGENDATURNOS
+Fecha: 19-12-2026
+Contenedor: agendaturnos
+Comando de medicion: docker stats --no-stream agendaturnos
+
+M1 - SERVICIO RECIEN REINICIADO
+CPU: 0.00%
+Memoria: 9.02 MiB / 7.476 GiB
+MEM %: 0.12%
+NET I/O: 1.17 kB / 126 B
+BLOCK I/O: 3.84 MB / 4.1 kB
+PIDs: 9
+
+ACTIVIDAD HTTP
+Se ejecutaron 20 solicitudes consecutivas a http://localhost:8080/
+Resultado: 20 respuestas HTTP 200.
+Porcentaje de respuestas exitosas: 100%.
+
+M2 - DESPUES DE 20 SOLICITUDES HTTP
+CPU: 0.00%
+Memoria: 8.668 MiB / 7.476 GiB
+MEM %: 0.11%
+NET I/O: 13.5 kB / 239 kB
+BLOCK I/O: 3.85 MB / 4.1 kB
+PIDs: 9
+
+M3 - DESPUES DE 2 MINUTOS SIN NUEVAS SOLICITUDES
+CPU: 0.00%
+Memoria: 8.664 MiB / 7.476 GiB
+MEM %: 0.11%
+NET I/O: 13.5 kB / 239 kB
+BLOCK I/O: 3.85 MB / 4.1 kB
+PIDs: 9
+
+ANALISIS
+La CPU permanecio en 0.00% durante las tres mediciones.
+La memoria se mantuvo estable, con valores entre 8.664 MiB y 9.02 MiB.
+El trafico de red aumento despues de las 20 solicitudes HTTP y no presento
+variacion entre M2 y M3.
+Los procesos se mantuvieron constantes en 9.
+Los resultados muestran un comportamiento estable durante las observaciones.
+Esta prueba no permite concluir el comportamiento bajo carga concurrente.
+

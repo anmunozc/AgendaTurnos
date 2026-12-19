@@ -1,0 +1,35 @@
+﻿PRUEBAS DE ESTABILIDAD OPERATIVA - AGENDATURNOS
+Fecha: 19-12-2026
+Servicio: Nginx en Docker
+Direccion local: http://localhost:8080
+
+1. PAGINA PRINCIPAL
+Recurso: /
+Codigo HTTP: 200
+Resultado: Correcto.
+Interpretacion: La pagina principal esta disponible y responde correctamente.
+
+2. ENDPOINT DE VERIFICACION
+Recurso: /verificacion.html
+Codigo HTTP: 200
+Resultado: Correcto.
+Interpretacion: El endpoint de verificacion responde correctamente y permite comprobar la disponibilidad del servicio.
+
+3. RUTA INEXISTENTE
+Recurso: /ruta-inexistente
+Codigo HTTP: 404
+Resultado: Comportamiento esperado.
+Interpretacion: Nginx informa que el recurso solicitado no existe. No representa una falla del servicio.
+
+4. HEALTHCHECK
+Recurso: /verificacion.html
+Agente observado: Wget
+Frecuencia observada en los logs: aproximadamente 30 segundos.
+Codigo HTTP: 200
+Interpretacion: Docker realiza comprobaciones periodicas y el servicio responde correctamente.
+
+CONCLUSION
+Durante las pruebas realizadas, la pagina principal y el endpoint de verificacion respondieron con HTTP 200.
+La ruta inexistente devolvio HTTP 404, comportamiento esperado.
+Los registros tambien muestran respuestas exitosas del mecanismo de healthcheck.
+Los resultados respaldan el funcionamiento correcto del servicio durante las pruebas efectuadas.

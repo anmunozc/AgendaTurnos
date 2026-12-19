@@ -1,5 +1,12 @@
+﻿# Pipeline CI/CD de AgendaTurnos
+# Construye, valida y despliega la aplicacion mediante GitHub Actions.
 
 name: AgendaTurnos - CI/CD Pipeline
+
+# DISPARADORES:
+# - push: ejecuta el pipeline cuando hay cambios en main.
+# - pull_request: valida los cambios antes de integrarlos en main.
+# - workflow_dispatch: permite ejecutar el pipeline manualmente.
 
 on:
   push:
@@ -12,8 +19,14 @@ on:
 
   workflow_dispatch:
 
+# SEGURIDAD:
+# El workflow solo necesita permisos de lectura del repositorio.
 permissions:
   contents: read
+
+# CONCURRENCIA:
+# Evita ejecutar simultaneamente flujos del mismo grupo.
+# Si llega una nueva ejecucion, cancela la anterior.
 
 concurrency:
   group: agendaturnos-${{ github.workflow }}-${{ github.ref }}
@@ -26,13 +39,15 @@ jobs:
   # ==========================================
 
   build:
-    name: Build - Construcción Docker
+    name: Build - Construccion Docker
     runs-on: ubuntu-latest
 
     steps:
+      # Descarga el codigo fuente del repositorio.
       - name: Obtener codigo del repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
+      # Comprueba que existan los archivos fundamentales.
       - name: Verificar archivos del proyecto
         run: |
           test -f Dockerfile
@@ -41,6 +56,8 @@ jobs:
           test -f src/styles.css
           test -f src/verificacion.html
 
+      # Construye la imagen Docker de la aplicacion.
+      # Si la construccion falla, el job se marca como fallido.
       - name: Construir imagen Docker
         run: |
           docker build -t agendaturnos:${{ github.sha }} .
@@ -49,30 +66,39 @@ jobs:
   # JOB 2: TEST - VALIDACION DE LA APLICACION
   # ==========================================
 
+  # needs: build garantiza que BUILD termine correctamente
+  # antes de iniciar las pruebas.
+
   test:
-    name: Test - Validación
+    name: Test - Validacion
     runs-on: ubuntu-latest
     needs: build
 
     steps:
+      # Descarga el codigo fuente.
       - name: Obtener codigo del repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
+      # Comprueba elementos HTML fundamentales.
       - name: Validar estructura HTML
         run: |
           grep -q '<html lang="es">' src/index.html
           grep -q 'reservationForm' src/index.html
           grep -q '<html lang="es">' src/verificacion.html
 
+      # Comprueba que la hoja de estilos exista
+      # y contenga la definicion principal de variables CSS.
       - name: Validar estilos CSS
         run: |
           test -s src/styles.css
           grep -q ':root' src/styles.css
 
+      # Verifica que Docker Compose tenga una configuracion valida.
       - name: Validar configuracion Docker Compose
         run: |
           docker compose config --quiet
 
+      # Construye nuevamente la imagen como validacion.
       - name: Construir imagen para pruebas
         run: |
           docker build -t agendaturnos:test .
@@ -81,8 +107,15 @@ jobs:
   # JOB 3: DEPLOY - DESPLIEGUE CONTROLADO
   # ==========================================
 
+  # needs: build y test impide desplegar si alguna
+  # de las etapas anteriores falla.
+  #
+  # La condicion evita desplegar desde Pull Requests.
+  # Solo permite el despliegue cuando el evento corresponde
+  # a un push o ejecucion manual sobre la rama main.
+
   deploy:
-    name: Deploy - Despliegue y verificación
+    name: Deploy - Despliegue y verificacion
     runs-on: ubuntu-latest
 
     needs:
@@ -92,13 +125,17 @@ jobs:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
 
     steps:
+      # Descarga el codigo fuente.
       - name: Obtener codigo del repositorio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
+      # Construye y levanta la aplicacion mediante Docker Compose.
       - name: Levantar aplicacion con Docker Compose
         run: |
           docker compose up -d --build
 
+      # Espera hasta que el endpoint de verificacion responda.
+      # Realiza hasta 15 intentos con pausas de 2 segundos.
       - name: Esperar disponibilidad del servicio
         run: |
           for attempt in $(seq 1 15); do
@@ -115,14 +152,17 @@ jobs:
           docker compose logs
           exit 1
 
+      # Comprueba que la pagina principal responda correctamente.
       - name: Verificar pagina principal
         run: |
           curl --fail --silent http://localhost:8080/ > /dev/null
 
+      # Comprueba que el endpoint de verificacion responda.
       - name: Verificar pagina de comprobacion
         run: |
           curl --fail --silent http://localhost:8080/verificacion.html > /dev/null
 
+      # Verifica que una ruta inexistente devuelva HTTP 404.
       - name: Verificar ruta inexistente
         run: |
           status_code=$(curl --silent --output /dev/null --write-out "%{http_code}" http://localhost:8080/ruta-inexistente)
@@ -132,17 +172,21 @@ jobs:
             exit 1
           fi
 
-          echo "La ruta inexistente respondió correctamente con HTTP 404."
+          echo "La ruta inexistente respondio correctamente con HTTP 404."
 
+      # Muestra el estado de los servicios desplegados.
       - name: Consultar estado del contenedor
         run: |
           docker compose ps
 
+      # Recupera los registros incluso si falla algun paso anterior.
       - name: Consultar registros del servicio
         if: always()
         run: |
           docker compose logs --no-color || true
 
+      # Detiene y elimina los servicios temporales del runner.
+      # always() permite ejecutar la limpieza incluso ante errores.
       - name: Detener servicios
         if: always()
         run: |
