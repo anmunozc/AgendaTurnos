@@ -236,3 +236,14 @@ https://github.com/anmunozc/AgendaTurnos
 **Proyecto académico - Evaluación del desempeño de sistemas**
 
 AgendaTurnos | DevOps
+
+## Flujo de trabajo mediante Pull Request
+
+El proyecto utiliza GitHub Actions para validar los cambios antes de integrarlos en la rama principal.
+
+El flujo de trabajo contempla dos escenarios:
+
+- **Pull Request hacia main:** ejecuta los jobs Build y Test para comprobar la construcción de la imagen Docker y validar la configuración de la aplicación. El job Deploy no se ejecuta.
+- **Push hacia main:** ejecuta Build, Test y Deploy, incluyendo la verificación de disponibilidad del servicio mediante HTTP.
+
+Este mecanismo permite revisar y validar los cambios antes de incorporarlos a la rama principal, manteniendo una separación entre integración continua y despliegue.
